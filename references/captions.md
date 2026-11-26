@@ -1,0 +1,43 @@
+# Captions and `.srt` Export
+
+Always deliver a synchronized `.srt` when the video has narration or dialogue.
+
+## Getting timings
+Pick the first source that applies:
+1. **User supplies an `.srt`:** use it as is. In Remotion, parse it with `parseSrt({input})` from `@remotion/captions`.
+2. **Voiceover audio exists:** transcribe to word or line timings. Remotion offers `@remotion/install-whisper-cpp`, `@remotion/openai-whisper`, and `@remotion/elevenlabs`, all producing the `Caption` format. Hyperframes has `npx hyperframes transcribe`.
+3. **Script only, no audio:** estimate timings from the scene blueprint (one caption per scene or sentence) and tell the user they are estimates.
+
+## Caption format (Remotion)
+```ts
+type Caption = {text: string; startMs: number; endMs: number; timestampMs: number | null; confidence: number | null};
+```
+
+## Writing the `.srt` in Remotion
+Install with `npx remotion add @remotion/captions`. Use `serializeSrt()` and the `<Artifact>` component to emit the file during a render:
+
+```tsx
+import {Artifact, useCurrentFrame} from 'remotion';
+import {serializeSrt, type Caption} from '@remotion/captions';
+
+export const SrtExport: React.FC<{captions: Caption[]}> = ({captions}) => {
+  const frame = useCurrentFrame();
+  if (frame !== 0) return null;
+  const content = serializeSrt({lines: captions.map((c) => [c])});
+  return <Artifact filename="captions.srt" content={content} />;
+};
+```
+
+For word-by-word captions, group words into lines first with `createTikTokStyleCaptions()` and convert each page back to `Caption[]` before serializing. If the `<Artifact>` API differs in the installed version, check the Remotion docs ("Exporting subtitles").
+
+## Writing the `.srt` without Remotion
+Format each cue as:
+```
+1
+00:00:00,000 --> 00:00:02,500
+Caption text, max ~42 characters per line, 2 lines per cue
+```
+Timestamps use a comma before milliseconds. Keep cues between 1 and 6 seconds.
+
+## Safe zones
+Burned-in captions must stay inside the safe-zone margins from `SKILL.md`. For `9:16`, that means above the bottom `380px`.
