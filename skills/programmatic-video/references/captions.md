@@ -42,4 +42,4 @@ Caption text, max ~42 characters per line, 2 lines per cue
 Timestamps use a comma before milliseconds. Keep cues between 1 and 6 seconds.
 
 ## Safe zones
-Burned-in captions must stay inside the safe-zone margins from `SKILL.md`. For `9:16`, that means above the bottom `380px`.
+Burned-in captions must stay inside the safe-zone margins from `SKILL.md`. For `9:16`, that means above the bottom `380px`. If burning with FFmpeg, see `references/ffmpeg.md` for the `MarginV` conversion — it's build-dependent and must be checked with a contact sheet, not assumed.
