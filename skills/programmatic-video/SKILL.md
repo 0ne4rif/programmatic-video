@@ -18,7 +18,7 @@ Detailed engine rules live in `references/`. Read only the file for the engine i
 - `references/captions.md`: producing and exporting `.srt` files
 - `references/motion.md`: motion-design defaults (timing, easing, stagger) — read before writing the blueprint
 
-`scripts/` holds headless QA helpers (see section 6). `evals/evals.json` has sample prompts to sanity-check this skill after an edit.
+`scripts/` holds headless QA helpers (see section 5). `evals/evals.json` has sample prompts to sanity-check this skill after an edit.
 
 ## 1. Pre-Flight Intake
 
