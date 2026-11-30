@@ -30,14 +30,16 @@ Useful options: `-g` installs for your user instead of the current project, and 
 
 **Manually**
 
-Copy `skills/programmatic-video/` into your agent's skills directory. For Claude Code:
+Clone this repo, then copy `skills/programmatic-video/` into your agent's skills directory. For Claude Code:
 
 ```bash
+git clone https://github.com/0ne4rif/programmatic-video.git /tmp/programmatic-video
+
 # Personal (all projects)
-cp -r skills/programmatic-video ~/.claude/skills/
+cp -r /tmp/programmatic-video/skills/programmatic-video ~/.claude/skills/
 
 # Or per project
-mkdir -p .claude/skills && cp -r skills/programmatic-video .claude/skills/
+mkdir -p .claude/skills && cp -r /tmp/programmatic-video/skills/programmatic-video .claude/skills/
 ```
 
 Other agents that support the Agent Skills format use their own skills path; check your agent's documentation.
@@ -61,18 +63,38 @@ Just describe the video you want. Examples:
 ```
 skills/programmatic-video/
 ├── SKILL.md              # Workflow, defaults, and rules
-└── references/
-    ├── remotion.md       # Remotion rules, fonts, props, audio
-    ├── hyperframes.md    # Hyperframes CLI loop and timeline rules
-    ├── ffmpeg.md         # FFmpeg recipes
-    └── captions.md       # Caption timings and .srt export
+├── references/
+│   ├── remotion.md       # Remotion rules, fonts, props, audio
+│   ├── hyperframes.md    # Hyperframes CLI loop and timeline rules
+│   ├── ffmpeg.md         # FFmpeg recipes
+│   ├── captions.md       # Caption timings and .srt export
+│   └── motion.md         # Motion-design defaults (timing, easing, stagger)
+├── scripts/
+│   ├── verify.sh         # ffprobe-based render QA (resolution/fps/duration/audio)
+│   ├── contact-sheet.sh  # tile sampled frames into one PNG for visual review
+│   └── srt-lint.py       # validate .srt timing/formatting
+└── evals/
+    └── evals.json        # sample prompts with expected-output checks
 ```
+
+## Why this skill
+
+- **Multi-engine routing:** picks Remotion, Hyperframes, or FFmpeg from signals in the request instead of asking every time.
+- **Headless-safe by default:** the default workflow renders still frames and draft MP4s for self-verification; it never requires a browser or a blocking preview server to make progress.
+- **FFmpeg finishing:** trimming, stitching, muxing, and caption burn-in for existing footage, not just from-scratch generation.
+- **Self-verification:** `scripts/verify.sh` checks every render against the requested resolution/fps/duration/audio with `ffprobe`; `scripts/srt-lint.py` checks every caption file.
+
+Remotion publishes its own best-practices skill focused on writing Remotion code well. This skill complements it: it covers *routing* (which engine to use), FFmpeg finishing, and headless QA across all three engines.
 
 ## Validate
 
 ```bash
 uvx --from "git+https://github.com/agentskills/agentskills#subdirectory=skills-ref" skills-ref validate ./skills/programmatic-video
 ```
+
+## Evals
+
+Sample prompts and expected-output checks live in `skills/programmatic-video/evals/evals.json`. There is no bundled eval runner; check each prompt's output against its listed checks manually, or wire the file into a skill-creator eval harness if you have one.
 
 ## Contributing
 
