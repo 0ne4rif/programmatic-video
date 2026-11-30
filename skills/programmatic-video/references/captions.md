@@ -7,7 +7,7 @@ Always deliver a synchronized `.srt` when the video has narration or dialogue.
 ## Getting timings
 Pick the first source that applies:
 1. **User supplies an `.srt`:** use it as is. In Remotion, parse it with `parseSrt({input})` from `@remotion/captions`.
-2. **Voiceover audio exists:** transcribe to word or line timings. Remotion offers `@remotion/install-whisper-cpp`, `@remotion/openai-whisper`, and `@remotion/elevenlabs`, all producing the `Caption` format. Hyperframes has `npx hyperframes transcribe`.
+2. **Voiceover audio exists:** transcribe to word or line timings. Remotion offers `@remotion/install-whisper-cpp`, `@remotion/openai-whisper`, and `@remotion/elevenlabs`, all producing the `Caption` format. Hyperframes: `npx hyperframes transcribe <file> --model small.en` (always pass `--model` explicitly — the default silently translates non-English audio to English; use `--model small --language <code>` for known non-English, plain `--model small` to auto-detect).
 3. **Script only, no audio:** estimate timings from the scene blueprint (one caption per scene or sentence) and tell the user they are estimates.
 
 ## Caption format (Remotion)

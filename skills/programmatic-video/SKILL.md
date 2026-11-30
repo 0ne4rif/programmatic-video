@@ -84,7 +84,7 @@ After the blueprint is confirmed (or skipped), render a **fast draft automatical
 
 Then self-verify instead of opening a preview server:
 
-1. Render a still at each scene's midpoint (Remotion: `npx remotion still <CompositionId> out/frames/scene-N.png --frame=<mid>`; Hyperframes: check `npx hyperframes --help` for a still/frame command, otherwise extract frames from the draft with FFmpeg; FFmpeg projects: extract directly from the draft).
+1. Render a still at each scene's midpoint (Remotion: `npx remotion still <CompositionId> out/frames/scene-N.png --frame=<mid>`; Hyperframes: `npx hyperframes snapshot --frames N` or `--review` for a beat sheet, see `references/hyperframes.md`; FFmpeg projects: extract directly from the draft with `ffmpeg -ss <t> -frames:v 1`).
 2. Build one contact sheet: `scripts/contact-sheet.sh out/draft.mp4`.
 3. Check each frame for: text overflow/clipping, safe-zone violations, fallback fonts (text rendered in a system font instead of the loaded one), empty/black frames, low contrast.
 4. Fix issues, re-render the draft, repeat until the contact sheet is clean.
