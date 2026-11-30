@@ -1,5 +1,7 @@
 # Captions and `.srt` Export
 
+Tested with: Remotion 4.0.x / Hyperframes (CLI docs, see hyperframes.md) / FFmpeg 7.x
+
 Always deliver a synchronized `.srt` when the video has narration or dialogue.
 
 ## Getting timings
@@ -28,7 +30,7 @@ export const SrtExport: React.FC<{captions: Caption[]}> = ({captions}) => {
 };
 ```
 
-For word-by-word captions, group words into lines first with `createTikTokStyleCaptions()` and convert each page back to `Caption[]` before serializing. If the `<Artifact>` API differs in the installed version, check the Remotion docs ("Exporting subtitles").
+For word-by-word captions, group words into lines first with `createTikTokStyleCaptions()` and convert each page back to `Caption[]` before serializing. The artifact lands at `out/[composition-id]/captions.srt` after rendering (not next to the video unless you move it). If the `<Artifact>` API differs in the installed version, check the Remotion docs ("Exporting subtitles"); note that artifact emission is not supported by `@remotion/cloudrun`.
 
 ## Writing the `.srt` without Remotion
 Format each cue as:

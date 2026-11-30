@@ -1,5 +1,7 @@
 # FFmpeg Recipes
 
+Tested with: FFmpeg 7.x (amix `normalize` option requires FFmpeg 4.2+)
+
 Use FFmpeg for assembly work: trimming, stitching, overlays, audio, and captions. Default delivery flags: `-c:v libx264 -pix_fmt yuv420p -crf 18 -movflags +faststart`. Add `-preset veryfast` unless the user wants maximum quality.
 
 ## Low-res preview (before a full encode)

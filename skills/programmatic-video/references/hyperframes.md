@@ -1,5 +1,7 @@
 # Hyperframes Rules
 
+Tested with: Hyperframes CLI (current, per hyperframes.heygen.com/packages/cli) / FFmpeg 7.x
+
 Hyperframes renders HTML compositions to MP4. Requires Node.js 22+ and FFmpeg.
 
 ## CLI loop
