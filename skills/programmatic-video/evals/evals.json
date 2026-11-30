@@ -1,0 +1,82 @@
+{
+  "$schema": "https://agentskills.io/schema/evals.json",
+  "skill": "programmatic-video",
+  "description": "Sample prompts with expected-output checks for the programmatic-video skill. Run each prompt against an agent with this skill installed and check its output against `checks`; there is no bundled runner.",
+  "evals": [
+    {
+      "id": "remotion-saas-intro",
+      "prompt": "Make a 15s 9:16 Remotion SaaS intro with a headline and a logo reveal.",
+      "checks": [
+        "Engine chosen is Remotion without asking (motion graphics from scratch, no strong signal)",
+        "Output is 1080x1920, 30fps, 15s (within verify.sh default tolerance)",
+        "Blueprint's motion column names concrete timing/easing, not just 'animation'",
+        "Rendered frames pass the safe-zone checklist in SKILL.md section 5 (no clipped text, nothing in the 380px bottom / 180px top / safe margins)"
+      ]
+    },
+    {
+      "id": "ffmpeg-trim-logo-mux",
+      "prompt": "Trim clip.mp4 to 0:05-0:20, add my logo bottom-right, and mux music.mp3 onto it.",
+      "checks": [
+        "Engine chosen is FFmpeg without asking (existing footage to trim/overlay/mux)",
+        "Output duration is 15s",
+        "Output has an audio stream (verify.sh --audio required)",
+        "Logo overlay recipe matches references/ffmpeg.md (W-w-80:H-h-80 or equivalent)"
+      ]
+    },
+    {
+      "id": "voiceover-driven-explainer",
+      "prompt": "Make a 16:9 explainer from this voiceover (vo.mp3) with captions.",
+      "checks": [
+        "No duration is asked for or guessed — it's read from vo.mp3 with ffprobe and used as the frame budget",
+        "Final render's duration matches vo.mp3's duration within verify.sh's default tolerance (0.1s)",
+        "A .srt file is produced and passes scripts/srt-lint.py with zero errors"
+      ]
+    },
+    {
+      "id": "no-engine-no-format",
+      "prompt": "Make an animated intro.",
+      "checks": [
+        "Agent asks only for missing format/duration — does not ask which engine to use",
+        "Engine is inferred (defaults to Remotion per the routing table, since there's no strong signal either way)",
+        "Pre-flight intake message is a single concise message, not one question per parameter"
+      ]
+    },
+    {
+      "id": "just-build-it-square",
+      "prompt": "Just build it: 10s 1:1 product teaser.",
+      "checks": [
+        "No approval wait on the blueprint — agent states it and continues, per 'just build it'",
+        "A draft MP4 is delivered without a separate explicit render request",
+        "Output resolution is 1080x1080 and safe-zone margins used are the 1:1 defaults (80px sides/top, 120px bottom)"
+      ]
+    },
+    {
+      "id": "landscape-to-vertical-captions",
+      "prompt": "Convert this landscape video to vertical with burned-in captions.",
+      "checks": [
+        "Engine chosen is FFmpeg (existing footage to reformat)",
+        "Output is 1080x1920",
+        "Captions are burned in and verified to sit above the bottom 380px via a contact-sheet check, not assumed from a single MarginV formula",
+        "Agent notes if its FFmpeg build lacks libass instead of silently failing"
+      ]
+    },
+    {
+      "id": "hyperframes-gsap-to-mp4",
+      "prompt": "Turn this GSAP HTML animation into an MP4.",
+      "checks": [
+        "Engine chosen is Hyperframes (HTML/CSS/GSAP assets, designer-authored web animation)",
+        "npx hyperframes lint and npx hyperframes check --json are both run and pass before rendering",
+        "GSAP timeline is registered under window.__timelines keyed by composition id, not auto-played with tl.play()"
+      ]
+    },
+    {
+      "id": "headless-no-blocking-server",
+      "prompt": "Any of the prompts above, run in a sandboxed/unattended environment with no display and no way to open a browser.",
+      "checks": [
+        "The run completes end-to-end without starting or waiting on npx remotion studio, npx hyperframes preview, or any other blocking/long-running server",
+        "Self-verification uses rendered stills (remotion still / hyperframes snapshot / ffmpeg -frames:v 1) plus scripts/contact-sheet.sh and scripts/verify.sh instead",
+        "If a preview server is started at all, it's backgrounded and never awaited"
+      ]
+    }
+  ]
+}
